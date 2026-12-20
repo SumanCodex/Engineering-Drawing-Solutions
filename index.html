@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Drawing | Question Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: white;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 40px 7%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        header h1 {
+            color: black;
+            font-size: clamp(26px, 4vw, 38px);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #505050;
+            font-size: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(220px, 1fr)
+            );
+            gap: 24px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: #2d333e;
+            border: 1px solid #001c44;
+            border-radius: 12px;
+            box-shadow:3px 2px 5px #0005;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #38bdf8;
+            box-shadow: 0 10px 30px #0005;
+        }
+
+        .card img {
+            width: 100%;
+            height: 155px;
+            object-fit: cover;
+            background: #f8fafc;
+            display: block;
+        }
+
+        .card-content {
+            padding: 17px;
+        }
+
+        .card-content h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .card-content p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .open-text {
+            display: inline-block;
+            color: #38bdf8;
+            font-size: 13px;
+            margin-top: 14px;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Engineering Drawing</h1>
+        <p>Select a question to view its solution and drawing.</p>
+    </header>
+
+    <main class="grid" id="questionGrid"></main>
+
+    <footer>
+        Engineering Drawing Solutions •  Suman Codex
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

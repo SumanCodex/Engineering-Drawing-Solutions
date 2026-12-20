@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Problem 3 - Projection of Point P (3rd Quadrant)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .sheet {
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      padding: 24px;
+      max-width: 720px;
+      width: 100%;
+    }
+    h2 {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      color: #0f172a;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #475569;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #334155;
+    }
+    label {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 400px) {
+      .sheet {
+        padding: 16px;
+      }
+      h2 {
+        font-size: 11px;
+      }
+      .subtitle {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h2>Problem 3: Orthographic Projection of Point P (3rd Quadrant)</h2>
+    <div class="subtitle">40 mm behind VP • 60 mm below HP • 30 mm from Right PP</div>
+
+    <!-- Scale: 1 mm = 2.5 px -->
+    <!-- Origin O(XY & X1Y1 intersection) at (300, 175) -->
+    <svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+        </marker>
+        <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+          <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+        </pattern>
+      </defs>
+
+      <!-- Background Grid -->
+      <rect id="gridLayer" width="600" height="400" fill="url(#grid)" />
+
+      <!-- Reference Lines: XY and X1Y1 -->
+      <line x1="60" y1="175" x2="540" y2="175" stroke="#0f172a" stroke-width="2" />
+      <text x="42" y="180" font-size="14" font-weight="bold" fill="#0f172a">X</text>
+      <text x="548" y="180" font-size="14" font-weight="bold" fill="#0f172a">Y</text>
+
+      <line x1="300" y1="35" x2="300" y2="365" stroke="#0f172a" stroke-width="2" />
+      <text x="292" y="27" font-size="14" font-weight="bold" fill="#0f172a">X₁</text>
+      <text x="292" y="382" font-size="14" font-weight="bold" fill="#0f172a">Y₁</text>
+
+      <text x="307" y="191" font-size="13" font-weight="bold" fill="#0f172a">O</text>
+
+      <!-- Plane Labels -->
+      <text x="380" y="55" font-size="12" font-weight="600" fill="#64748b">HP (Top View)</text>
+      <text x="380" y="355" font-size="12" font-weight="600" fill="#64748b">VP (Front View)</text>
+      <text x="90" y="355" font-size="12" font-weight="600" fill="#64748b">Right PP (Right Side View)</text>
+
+      <!-- Construction / Projection Lines -->
+      <!-- 30mm right of X1Y1 = 300 + 75 = 375 -->
+      <!-- 40mm above XY = 175 - 100 = 75 (p) -->
+      <!-- 60mm below XY = 175 + 150 = 325 (p' and p'') -->
+      <!-- 40mm left of X1Y1 = 300 - 100 = 200 (p'') -->
+      <g id="constructionLayer" stroke="#475569" stroke-width="0.9">
+        <!-- Vertical Projector between p and p' -->
+        <line x1="375" y1="75" x2="375" y2="325" />
+
+        <!-- Horizontal Projector from p (TV) left to 45° mitre line -->
+        <line x1="375" y1="75" x2="200" y2="75" />
+
+        <!-- 45° Mitre Line in upper-left (from O going up-left) -->
+        <line x1="300" y1="175" x2="170" y2="45" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5,3" />
+        <path d="M 268 175 A 32 32 0 0 1 277.4 152.4" fill="none" stroke="#0284c7" stroke-width="1"/>
+        <text x="242" y="160" font-size="11" fill="#0284c7" font-weight="600">45°</text>
+
+        <!-- Vertical Projector down from 45° intersection (200, 75) to p'' (200, 325) -->
+        <line x1="200" y1="75" x2="200" y2="325" />
+
+        <!-- Horizontal Projector from p' (FV) left to p'' (RSV) -->
+        <line x1="375" y1="325" x2="200" y2="325" />
+      </g>
+
+      <!-- Dimension Lines -->
+      <g id="dimLayer" stroke="#1e293b" stroke-width="0.8" fill="#1e293b" font-size="11">
+        <!-- 40 mm (p above XY) -->
+        <line x1="420" y1="175" x2="420" y2="75" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <line x1="375" y1="75" x2="426" y2="75" stroke="#94a3b8" stroke-width="0.5"/>
+        <text x="428" y="129" text-anchor="start" stroke="none">40</text>
+
+        <!-- 60 mm (p' below XY) -->
+        <line x1="420" y1="175" x2="420" y2="325" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <line x1="375" y1="325" x2="426" y2="325" stroke="#94a3b8" stroke-width="0.5"/>
+        <text x="428" y="254" text-anchor="start" stroke="none">60</text>
+
+        <!-- 30 mm (from Right PP) -->
+        <line x1="300" y1="220" x2="375" y2="220" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <text x="337.5" y="214" text-anchor="middle" stroke="none">30</text>
+
+        <!-- 40 mm (transferred behind VP distance) -->
+        <line x1="200" y1="220" x2="300" y2="220" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <text x="250" y="214" text-anchor="middle" stroke="none">40</text>
+      </g>
+
+      <!-- Plotted Points -->
+      <!-- Top View p -->
+      <circle cx="375" cy="75" r="4" fill="#dc2626" />
+      <text x="384" y="70" font-size="14" font-weight="bold" fill="#dc2626">p</text>
+      <text x="396" y="70" font-size="10" fill="#64748b">(TV)</text>
+
+      <!-- Front View p' -->
+      <circle cx="375" cy="325" r="4" fill="#dc2626" />
+      <text x="384" y="330" font-size="14" font-weight="bold" fill="#dc2626">p'</text>
+      <text x="399" y="330" font-size="10" fill="#64748b">(FV)</text>
+
+      <!-- Right Side View p'' -->
+      <circle cx="200" cy="325" r="4" fill="#dc2626" />
+      <text x="172" y="330" font-size="14" font-weight="bold" fill="#dc2626">p''</text>
+      <text x="135" y="330" font-size="10" fill="#64748b">(RSV)</text>
+
+      <!-- Footer Note -->
+      <text x="300" y="394" font-size="10" text-anchor="middle" fill="#64748b">All dimensions are in mm | First-Angle Projection</text>
+    </svg>
+
+    <div class="controls">
+      <label><input type="checkbox" checked onchange="document.getElementById('gridLayer').style.display = this.checked ? 'inline' : 'none'"> Show Grid</label>
+      <label><input type="checkbox" checked onchange="document.getElementById('dimLayer').style.display = this.checked ? 'inline' : 'none'"> Show Dimensions</label>
+    </div>
+  </div>
+
+
+<button onclick="goHome()" class="home-btn">
+    ← Back to Questions
+</button>
+
+<script src="../script.js"></script>
+
+<style>
+    .home-btn {
+        margin-top: 20px;
+        padding: 11px 22px;
+        background: #0f172a;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .home-btn:hover {
+        background: #0284c7;
+    }
+</style>
+
+</body>
+</html>

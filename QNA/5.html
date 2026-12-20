@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Problem 5 - Line Parallel to Both HP and VP</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .sheet {
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      padding: 24px;
+      max-width: 780px;
+      width: 100%;
+    }
+    h2 {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      color: #0f172a;
+      text-align: center;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: #475569;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      background-color: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 13px;
+      color: #334155;
+    }
+    label {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (max-width: 400px) {
+      .sheet {
+        padding: 16px;
+      }
+      h2 {
+        font-size: 11px;
+      }
+      .subtitle {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <h2>Problem 5: Projection of Line AB (Parallel to Both HP &amp; VP)</h2>
+    <div class="subtitle">TL = 80 mm • End A: 70 mm above HP, 60 mm in front of VP, 30 mm from Right PP</div>
+
+    <!-- Scale: 1 mm = 2 px -->
+    <!-- Origin O(XY & X1Y1 intersection) at (220, 210) -->
+    <!-- Note: In First-Angle Projection, Right Side View is drawn to the LEFT of the Front View -->
+    <svg viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+        </marker>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.6"/>
+        </pattern>
+      </defs>
+
+      <!-- Background Grid -->
+      <rect id="gridLayer" width="620" height="400" fill="url(#grid)" />
+
+      <!-- Reference Lines: XY and X1Y1 -->
+      <line x1="40" y1="210" x2="580" y2="210" stroke="#0f172a" stroke-width="2" />
+      <text x="24" y="215" font-size="14" font-weight="bold" fill="#0f172a">X</text>
+      <text x="588" y="215" font-size="14" font-weight="bold" fill="#0f172a">Y</text>
+
+      <line x1="220" y1="35" x2="220" y2="365" stroke="#0f172a" stroke-width="2" />
+      <text x="212" y="26" font-size="14" font-weight="bold" fill="#0f172a">X₁</text>
+      <text x="212" y="382" font-size="14" font-weight="bold" fill="#0f172a">Y₁</text>
+
+      <text x="204" y="227" font-size="13" font-weight="bold" fill="#0f172a">O</text>
+
+      <!-- Plane Labels -->
+      <text x="55" y="55" font-size="12" font-weight="600" fill="#64748b">Right PP (RSV)</text>
+      <text x="340" y="55" font-size="12" font-weight="600" fill="#64748b">VP (Front View)</text>
+      <text x="340" y="360" font-size="12" font-weight="600" fill="#64748b">HP (Top View)</text>
+
+      <!-- Coordinates (1 mm = 2 px, O = 220, 210): -->
+      <!-- 70mm above XY -> y = 210 - 140 = 70 (a'b' and a''b'') -->
+      <!-- 60mm below XY -> y = 210 + 120 = 330 (ab) -->
+      <!-- 30mm right of X1Y1 -> x = 220 + 60 = 280 (a', a) -->
+      <!-- 80mm line length -> b', b at x = 280 + 160 = 440 -->
+      <!-- 60mm left of X1Y1 -> x = 220 - 120 = 100 (a''b'') -->
+
+      <!-- Construction / Projection Lines -->
+      <g id="constructionLayer" stroke="#475569" stroke-width="0.9">
+        <!-- Vertical Projectors for a'a and b'b -->
+        <line x1="280" y1="70" x2="280" y2="330" />
+        <line x1="440" y1="70" x2="440" y2="330" />
+
+        <!-- Horizontal Projector from a'b' left to a''b'' -->
+        <line x1="280" y1="70" x2="100" y2="70" />
+
+        <!-- Horizontal Projector from ab left to 45° mitre line -->
+        <line x1="280" y1="330" x2="100" y2="330" />
+
+        <!-- 45° Mitre Line in lower-left (from O going down-left) -->
+        <line x1="220" y1="210" x2="80" y2="350" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5,3" />
+        <path d="M 190 210 A 30 30 0 0 0 198.8 231.2" fill="none" stroke="#0284c7" stroke-width="1"/>
+        <text x="163" y="226" font-size="11" fill="#0284c7" font-weight="600">45°</text>
+
+        <!-- Vertical Projector up from 45° intersection (100, 330) to a''b'' (100, 70) -->
+        <line x1="100" y1="330" x2="100" y2="70" />
+      </g>
+
+      <!-- Dimension Lines -->
+      <g id="dimLayer" stroke="#1e293b" stroke-width="0.8" fill="#1e293b" font-size="11">
+        <!-- 80 mm (Line Length on FV) -->
+        <line x1="280" y1="110" x2="440" y2="110" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <text x="360" y="104" text-anchor="middle" stroke="none">80 (TL)</text>
+
+        <!-- 30 mm (End A from Right PP) -->
+        <line x1="220" y1="110" x2="280" y2="110" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <text x="250" y="104" text-anchor="middle" stroke="none">30</text>
+
+        <!-- 70 mm (above HP) -->
+        <line x1="485" y1="210" x2="485" y2="70" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <line x1="440" y1="70" x2="492" y2="70" stroke="#94a3b8" stroke-width="0.5"/>
+        <text x="493" y="144" text-anchor="start" stroke="none">70</text>
+
+        <!-- 60 mm (in front of VP) -->
+        <line x1="485" y1="210" x2="485" y2="330" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <line x1="440" y1="330" x2="492" y2="330" stroke="#94a3b8" stroke-width="0.5"/>
+        <text x="493" y="274" text-anchor="start" stroke="none">60</text>
+
+        <!-- 60 mm (transferred to RSV) -->
+        <line x1="100" y1="165" x2="220" y2="165" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+        <text x="160" y="159" text-anchor="middle" stroke="none">60</text>
+      </g>
+
+      <!-- Final Object Lines (Thick Red/Dark Lines) -->
+      <!-- Front View a'b' -->
+      <line x1="280" y1="70" x2="440" y2="70" stroke="#dc2626" stroke-width="3" />
+      <circle cx="280" cy="70" r="3.5" fill="#dc2626" />
+      <circle cx="440" cy="70" r="3.5" fill="#dc2626" />
+      <text x="272" y="61" font-size="13" font-weight="bold" fill="#dc2626">a'</text>
+      <text x="444" y="61" font-size="13" font-weight="bold" fill="#dc2626">b'</text>
+
+      <!-- Top View ab -->
+      <line x1="280" y1="330" x2="440" y2="330" stroke="#dc2626" stroke-width="3" />
+      <circle cx="280" cy="330" r="3.5" fill="#dc2626" />
+      <circle cx="440" cy="330" r="3.5" fill="#dc2626" />
+      <text x="272" y="346" font-size="13" font-weight="bold" fill="#dc2626">a</text>
+      <text x="444" y="346" font-size="13" font-weight="bold" fill="#dc2626">b</text>
+
+      <!-- Right Side View (a'')(b'') - Point View -->
+      <circle cx="100" cy="70" r="4.5" fill="#dc2626" />
+      <text x="100" y="56" font-size="13" font-weight="bold" fill="#dc2626" text-anchor="middle">a''(b'')</text>
+
+      <!-- Footer Note -->
+      <text x="310" y="392" font-size="10" text-anchor="middle" fill="#64748b">All dimensions are in mm | First-Angle Projection</text>
+    </svg>
+
+    <div class="controls">
+      <label><input type="checkbox" checked onchange="document.getElementById('gridLayer').style.display = this.checked ? 'inline' : 'none'"> Show Grid</label>
+      <label><input type="checkbox" checked onchange="document.getElementById('dimLayer').style.display = this.checked ? 'inline' : 'none'"> Show Dimensions</label>
+    </div>
+  </div>
+
+
+<button onclick="goHome()" class="home-btn">
+    ← Back to Questions
+</button>
+
+<script src="../script.js"></script>
+
+<style>
+    .home-btn {
+        margin-top: 20px;
+        padding: 11px 22px;
+        background: #0f172a;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.2s;
+    }
+
+    .home-btn:hover {
+        background: #0284c7;
+    }
+</style>
+
+</body>
+</html>
